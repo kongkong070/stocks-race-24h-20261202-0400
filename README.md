@@ -18,9 +18,10 @@ Everything is a pure function of the bars (float64 arithmetic only, no clock, no
 
 ## Dev-window result (grade-local, kit's own harness)
 
-- Net PnL: **+$12.17** on the $1,000 start (dev gate: above $0)
-- Trades: **29** (guardrail: at least 20)
-- Max drawdown: **0.91%** (guardrail: at most 25%)
+- Net PnL: **+$15.15** on the $1,000 start (dev gate: above $0)
+- Trades: **42** (guardrail: at least 20)
+- Max drawdown: **1.03%** (guardrail: at most 25%)
+- Win rate 50%, 0 rejected orders, L1 regrade reproduced byte for byte
 - Buy-and-hold on the same window: +$1.96 with 4 trades; house ema-cross: −$107.37
 
 ## Files

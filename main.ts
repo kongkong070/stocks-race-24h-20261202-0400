@@ -11,10 +11,10 @@
 //     rides while it keeps making new highs and is sold whole when its close
 //     falls 1% below the highest close seen while holding (a trailing stop).
 //   - Probe: when a symbol is not held and its trailing 60-bar return tops
-//     +0.8%, buy a small 5% probe. A probe that keeps making new 60-bar
+//     +0.5%, buy a small 5% probe. A probe that keeps making new 60-bar
 //     highs is scaled up like a core position; a probe whose 60-bar return
 //     turns negative is sold whole.
-//   - Pyramid: while holding, every new 60-bar high adds 3% of equity, up
+//   - Pyramid: while holding, every new 60-bar high adds 2% of equity, up
 //     to 40% of equity in the symbol (under the 50% position cap).
 //
 // Everything is a pure function of the bars: float64 arithmetic only, no
@@ -32,13 +32,13 @@ const CORE_FRACTION = 0.25;
 /** Bars of history a probe needs: the trailing return over 60 bars. */
 const PROBE_LOOKBACK = 60;
 /** Trailing 60-bar return that opens a probe. */
-const PROBE_THRESHOLD = 0.008;
+const PROBE_THRESHOLD = 0.005;
 /** Equity fraction of a probe entry. */
 const PROBE_FRACTION = 0.05;
 /** Bars of history a pyramid add needs: a new high of the last 60 bars. */
 const ADD_LOOKBACK = 60;
 /** Equity fraction of one pyramid add. */
-const ADD_FRACTION = 0.03;
+const ADD_FRACTION = 0.02;
 /** Most of equity ever held in one symbol (bookkeeping sum of buy fractions). */
 const MAX_WEIGHT = 0.40;
 /** Trailing stop: sell when the close falls this far below the holding peak. */
